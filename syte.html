@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Пётр Ялымов | Портфолио программиста</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50%' y='50%' text-anchor='middle' dy='.35em' font-size='60' fill='%233b82f6'>⌨️</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: монопространственный акцент + системный -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* ---------- СВЕТЛАЯ ТЕМА (по умолчанию) ---------- */
+        :root {
+            --bg-body: #f1f5f9;
+            --surface: #ffffff;
+            --surface-card: #ffffff;
+            --text-primary: #0a0f1c;
+            --text-secondary: #334155;
+            --border-light: #e2e8f0;
+            --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e2a3e 100%);
+            --hero-text: #ffffff;
+            --badge-bg: #3b82f6;
+            --code-bg: #f8fafc;
+            --tag-bg: #eef2ff;
+            --tag-text: #1e40af;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            --accent: #2563eb;
+            --footer-bg: #f1f5f9;
+            --toggle-bg: #e2e8f0;
+            --modal-overlay: rgba(0,0,0,0.8);
+        }
+
+        /* ---------- ТЕМНАЯ ТЕМА ---------- */
+        body.dark {
+            --bg-body: #0f1219;
+            --surface: #1e1f2c;
+            --surface-card: #252836;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-light: #2d2f3e;
+            --hero-bg: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            --hero-text: #f8fafc;
+            --badge-bg: #3b82f6;
+            --code-bg: #171a22;
+            --tag-bg: #2d3748;
+            --tag-text: #a5d8ff;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            --accent: #3b82f6;
+            --footer-bg: #0f1219;
+            --toggle-bg: #334155;
+            --modal-overlay: rgba(0,0,0,0.9);
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* переключатель темы */
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 1.6rem;
+            color: var(--accent);
+            backdrop-filter: blur(4px);
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 1rem;
+            display: inline-block;
+        }
+
+        .section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--hero-bg);
+            color: var(--hero-text);
+            padding: 3.5rem 0 4rem;
+            border-radius: 0 0 2rem 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-family: 'Fira Code', monospace;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-badge {
+            background: var(--badge-bg);
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: monospace;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2rem;
+            background-color: var(--accent);
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .edu-info {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(8px);
+            padding: 1rem 1.8rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-family: monospace;
+        }
+
+        /* сворачиваемый блок */
+        .collapse-block {
+            background: var(--surface-card);
+            border-radius: 1.2rem;
+            border: 1px solid var(--border-light);
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        .collapse-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            background: var(--surface);
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: 'Fira Code', monospace;
+            transition: 0.1s;
+        }
+        .collapse-header:hover {
+            background: var(--code-bg);
+        }
+        .collapse-header i {
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+        .collapse-content {
+            max-height: 0;
+            overflow-y: auto;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 1.2rem;
+        }
+        .collapse-content.open {
+            max-height: 2000px;
+            padding: 1.2rem 1.2rem 1.8rem;
+        }
+        .competence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 0.8rem;
+        }
+        .card-comp {
+            background: var(--surface-card);
+            border-radius: 0.9rem;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-light);
+            font-size: 0.85rem;
+        }
+        .badge-ok, .badge-pk, .badge-dpk {
+            font-weight: 700;
+            font-family: monospace;
+            margin-right: 0.5rem;
+        }
+        .badge-ok { color: #3b82f6; }
+        .badge-pk { color: #a855f7; }
+        .badge-dpk { color: #f97316; }
+
+        .about-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .skills-box {
+            background: var(--surface-card);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+            flex: 1;
+        }
+        .skill-tag {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.3rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Стили карусели (галерея с листалкой) */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            margin: 1rem 0 1.5rem;
+        }
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 1.2rem;
+            padding: 0.5rem 0.2rem 1.2rem;
+            scrollbar-width: thin;
+            scroll-snap-type: x mandatory;
+        }
+        .carousel::-webkit-scrollbar {
+            height: 6px;
+        }
+        .carousel::-webkit-scrollbar-track {
+            background: var(--border-light);
+            border-radius: 10px;
+        }
+        .carousel::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+        .carousel-item {
+            flex: 0 0 240px;
+            scroll-snap-align: start;
+            background: var(--surface-card);
+            border-radius: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border-light);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .carousel-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .carousel-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+            background: var(--code-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent);
+        }
+        .carousel-item span {
+            margin-top: 0.6rem;
+            display: block;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            color: var(--accent);
+            transition: 0.1s;
+        }
+        .carousel-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-left {
+            left: -12px;
+        }
+        .btn-right {
+            right: -12px;
+        }
+
+        /* Модальное окно для просмотра фото в большом размере */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--modal-overlay);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 1rem;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.2rem;
+        }
+        .repo-card {
+            background: var(--surface-card);
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border-light);
+            transition: transform 0.1s;
+        }
+        .repo-card:hover {
+            border-color: var(--accent);
+        }
+        .repo-card a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--accent);
+            font-family: monospace;
+        }
+        .repo-card p {
+            font-size: 0.8rem;
+            margin-top: 0.4rem;
+            color: var(--text-secondary);
+        }
+        .contacts {
+            background: var(--surface);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid var(--border-light);
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .social-links a {
+            background: var(--code-bg);
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+        @media (max-width: 700px) {
+            .hero-text h1 { font-size: 2rem; }
+            .container { padding: 0 1rem; }
+            .carousel-item { flex: 0 0 180px; }
+        }
+        .phone {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .real-github-link {
+            background: #1f2937;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">>_ C++ / Kotlin / C# developer</div>
+                <h1>Ялымов Пётр Васильевич <span class="typing-cursor"></span></h1>
+                <p style="font-family: 'Fira Code', monospace; margin-top: 0.8rem;">09.02.07 | Информационные системы и программирование</p>
+                <p style="margin-top: 1rem; opacity: 0.9;">Embedded, Mobile & Backend разработчик. <br> Создаю умные устройства, мобильные приложения и надежный код.</p>
+                <a href="https://github.com/undervalued1" target="_blank" class="real-github-link" style="display: inline-flex; align-items:center; gap:8px; background:#ffffff20; padding:0.6rem 1.2rem; border-radius: 40px; margin-top: 1rem; text-decoration: none; color:white;"><i class="fab fa-github"></i> github.com/undervalued1</a>
+            </div>
+            <div class="edu-info">
+                <i class="fas fa-laptop-code"></i>
+                <h3>ГАПОУ СО «ЕКТС»</h3>
+                <p>группа ПР-42</p>
+                <p>Свердловская область</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Сворачиваемый перечень ОК, ПК, ДПК -->
+        <section class="section" id="competences">
+            <h2>📋 Компетенции</h2>
+            <div class="collapse-block">
+                <div class="collapse-header" id="collapseHeader">
+                    <span><i class="fas fa-code-branch"></i> Перечень ОК, ПК, ДПК (нажми, чтобы развернуть/свернуть)</span>
+                    <i class="fas fa-chevron-down" id="collapseIcon"></i>
+                </div>
+                <div class="collapse-content" id="collapseContent">
+                    <div class="competence-grid">
+                        <div class="card-comp"><span class="badge-ok">ОК 01</span> Выбирать способы решения задач профессиональной деятельности применительно к различным контекстам;</div>
+                        <div class="card-comp"><span class="badge-ok">ОК 02</span> Использовать современные средства поиска, анализа и интерпретации информации и информационные технологии для выполнения задач профессиональной деятельности;</div>
+                        <div class="card-comp"><span class="badge-ok">ОК 03</span> Планировать и реализовывать собственное профессиональное и личностное развитие, предпринимательскую деятельность в профессиональной сфере, использовать знания по правовой и финансовой грамотности;</div>
+                        <div class="card-comp"><span class="badge-ok">ОК 04</span> Эффективно взаимодействовать и работать в коллективе и команде;</div>
+                        <div class="card-comp"><span class="badge-ok">ОК 05</span> Осуществлять устную и письменную коммуникацию на государственном языке РФ;</div>
+                        <div class="card-comp"><span class="badge-ok">ОК 06</span> Проявлять гражданско-патриотическую позицию, демонстрировать осознанное поведение на основе традиционных российских духовно-нравственных ценностей;</div>
+                        <div class="card-comp"><span class="badge-ok">ОК 07</span> Содействовать сохранению окружающей среды, ресурсосбережению, применять знания об изменении климата, принципы бережливого производства;</div>
+                        <div class="card-comp"><span class="badge-ok">ОК 08</span> Использовать средства физической культуры для сохранения и укрепления здоровья;</div>
+                        <div class="card-comp"><span class="badge-ok">ОК 09</span> Пользоваться профессиональной документацией на государственном и иностранном языках;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 1.1</span> Формировать алгоритмы разработки программных модулей в соответствии с ТЗ;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 1.2</span> Разрабатывать программные модули в соответствии с ТЗ;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 1.3</span> Выполнять отладку программных модулей с использованием специализированных программных средств;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 1.4</span> Выполнять тестирование программных модулей;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 1.5</span> Осуществлять рефакторинг и оптимизацию программного кода;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 1.6</span> Разрабатывать модули ПО для мобильных платформ;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 2.1</span> Разрабатывать требования к программным модулям на основе анализа документации;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 2.2</span> Выполнять интеграцию модулей в программное обеспечение;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 2.3</span> Выполнять отладку программного модуля с использованием специализированных средств;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 2.4</span> Осуществлять разработку тестовых наборов и тестовых сценариев для ПО;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 2.5</span> Производить инспектирование компонент ПО на соответствие стандартам кодирования;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 4.1</span> Осуществлять инсталляцию, настройку и обслуживание ПО компьютерных систем;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 4.2</span> Осуществлять измерения эксплуатационных характеристик ПО;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 4.3</span> Выполнять работы по модификации отдельных компонент ПО в соответствии с потребностями заказчика;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 4.4</span> Обеспечивать защиту ПО компьютерных систем программными средствами;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 11.1</span> Осуществлять сбор, обработку и анализ информации для проектирования баз данных;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 11.2</span> Проектировать базу данных на основе анализа предметной области;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 11.3</span> Разрабатывать объекты базы данных в соответствии с результатами анализа;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 11.4</span> Реализовывать базу данных в конкретной СУБД;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 11.5</span> Администрировать базы данных;</div>
+                        <div class="card-comp"><span class="badge-pk">ПК 11.6</span> Защищать информацию в базе данных с использованием технологий защиты информации;</div>
+                        <div class="card-comp"><span class="badge-dpk">ДПК 2.1</span> Использование системного анализа и методологий проектирования (UML, MVC, фреймворки, шаблоны проектирования);</div>
+                        <div class="card-comp"><span class="badge-dpk">ДПК 2.2</span> Работа с системой контроля версий (Git).</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- О себе + знания (обновленный стек) -->
+        <section class="section" id="about">
+            <h2>👨‍💻 Технологический стек</h2>
+            <div class="about-flex">
+                <div class="about-text" style="flex:1.2">
+                    <p>Разработчик с опытом создания embedded-систем, мобильных приложений и desktop-приложений. Владею широким спектром языков: от системных C++ и C# до скриптового Python и Kotlin для Android. Понимаю архитектуру клиент-серверных приложений, работал с SQL и 1С.</p>
+                    <p style="margin-top: 1rem;"><i class="fas fa-check-circle" style="color: var(--accent);"></i> <strong>Специализация:</strong> IoT, автоматизация, кросс-платформенная разработка.</p>
+                </div>
+                <div class="skills-box">
+                    <h3>📚 Языки и инструменты</h3>
+                    <div>
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Kotlin</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">1С</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Git/GitHub</span>
+                    </div>
+                    <h3 style="margin-top: 1rem;">⚙️ Промышленная разработка</h3>
+                    <p>Embedded (C/C++, PlatformIO), Android (Kotlin), клиент-серверные приложения (C++ sockets), backend (Python), базы данных, системы контроля версий.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Примеры работ на GIT (реальные проекты с описанием) -->
+        <section class="section" id="gitworks">
+            <h2><i class="fab fa-github"></i> Реальные проекты</h2>
+            <div class="repo-grid">
+                <div class="repo-card"><a href="https://github.com/undervalued1/MeteoNode_Device" target="_blank"><i class="fas fa-microchip"></i> MeteoNode_Device</a><p>Умная станция контроля микроклимата с системой умного дома (C/C++, PlatformIO).</p></div>
+                <div class="repo-card"><a href="https://github.com/undervalued1/MeteoNode_MobileApp" target="_blank"><i class="fab fa-android"></i> MeteoNode_MobileApp</a><p>Мобильное приложение на Android для управления и мониторинга станции (Kotlin).</p></div>
+                <div class="repo-card"><a href="https://github.com/undervalued1/1984site" target="_blank"><i class="fas fa-globe"></i> 1984site</a><p>Одностраничный сайт по мотивам книги Оруэлла «1984» (HTML/CSS).</p></div>
+                <div class="repo-card"><a href="https://github.com/undervalued1/brodilkaGame" target="_blank"><i class="fas fa-gamepad"></i> brodilkaGame</a><p>Игра-бродилка на Python (pygame).</p></div>
+                <div class="repo-card"><a href="https://github.com/undervalued1/visel" target="_blank"><i class="fas fa-skull"></i> visel</a><p>Игра «Виселица» в консоли на Python.</p></div>
+                <div class="repo-card"><a href="https://github.com/undervalued1/Client_ServerApp" target="_blank"><i class="fas fa-network-wired"></i> Client_ServerApp</a><p>Чат для локальной сети на C++ (сокеты).</p></div>
+                <div class="repo-card"><a href="https://github.com/undervalued1/1C.git" target="_blank"><i class="fas fa-chart-line"></i> 1C: Учебная модель</a><p>Учебная модель производства в 1С.</p></div>
+            </div>
+            
+        </section>
+
+        <!-- Достижения: карусель с реальными картинками -->
+        <section class="section" id="achievements">
+            <h2>🏅 Достижения, грамоты, сертификаты</h2>
+            <div class="carousel-container">
+                <div class="carousel" id="achievementsCarousel">
+                    <div class="carousel-item" data-img-src="images/Practice.jpg">
+                        <div class="carousel-img">
+                            <img src="images/Practice.jpg" alt="Диплом конференции" style="width:100%; height:100%; object-fit:cover; border-radius:0.7rem;">
+                        </div>
+                        <span>Диплом участника Научно-Практическая конференция</span>
+                    </div>
+                    <div class="carousel-item" data-img-src="images/English.jpg">
+                        <div class="carousel-img">
+                            <img src="images/English.jpg" alt="Сертификат English" style="width:100%; height:100%; object-fit:cover; border-radius:0.7rem;">
+                        </div>
+                        <span>Сертификат English</span>
+                    </div>
+                    <div class="carousel-item" data-img-src="images/History.jpg">
+                        <div class="carousel-img">
+                            <img src="images/History.jpg" alt="Диплом по истории" style="width:100%; height:100%; object-fit:cover; border-radius:0.7rem;">
+                        </div>
+                        <span>Диплом III степени олимпиады по истории</span>
+                    </div>
+                    <div class="carousel-item" data-img-src="images/CertificateJS.jpg">
+                        <div class="carousel-img">
+                            <img src="images/CertificateJS.jpg" alt="Сертификат WEB-Технологии" style="width:100%; height:100%; object-fit:cover; border-radius:0.7rem;">
+                        </div>
+                        <span>Сертификат WEB-Технологии: Начальный уровень</span>
+                    </div>
+                </div>
+                <div class="carousel-btn btn-left" onclick="scrollCarousel('achievementsCarousel', -1)"><i class="fas fa-chevron-left"></i></div>
+                <div class="carousel-btn btn-right" onclick="scrollCarousel('achievementsCarousel', 1)"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </section>
+
+        <!-- Документы -->
+        <section class="section" id="documents">
+            <h2>📂 Документы</h2>
+            <div class="carousel-container" style="margin-bottom:0">
+                <div class="carousel" id="docsCarousel">
+                    <div class="carousel-item"><i class="fas fa-file-pdf"></i><span>Зачётная книжка (выписка)</span></div>
+                    <div class="carousel-item"><i class="fas fa-id-card"></i><span>Студенческий билет</span></div>
+                    <div class="carousel-item"><i class="fas fa-scroll"></i><span>Характеристика с практики</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Я гражданин (фотогалерея с реальными картинками) -->
+        <section class="section" id="citizen">
+            <h2>Я  Гражданин</h2>
+            <div class="carousel-container">
+                <div class="carousel" id="citizenCarousel">
+                    <div class="carousel-item" data-img-src="images/volonter.jpg">
+                        <div class="carousel-img">
+                            <img src="images/volonterstvo.jpg" alt="Волонтерство в основинском парке" style="width:100%; height:100%; object-fit:cover; border-radius:0.7rem;">
+                        </div>
+                        <span>Волонтерство в основинском парке</span>
+                    </div>
+                    <div class="carousel-item" data-img-src="images/Bumajniy.jpg">
+                        <div class="carousel-img">
+                            <img src="images/Bumajniy.jpg" alt="Диплом за 2 место" style="width:100%; height:100%; object-fit:cover; border-radius:0.7rem;">
+                        </div>
+                        <span>Диплом за 2 место Чемпионата по запуску бумажных самолетиков</span>
+                    </div>
+                    <div class="carousel-item" data-img-src="images/GolosGoroda.jpg">
+                        <div class="carousel-img">
+                            <img src="images/GolosGoroda.jpg" alt="Участие в фестивале Голос Города" style="width:100%; height:100%; object-fit:cover; border-radius:0.7rem;">
+                        </div>
+                        <span>Участие в фестивале Голос Города</span>
+                    </div>
+                    <div class="carousel-item" data-img-src="images/Abalak.jpg">
+                        <div class="carousel-img">
+                            <img src="images/Abalak.jpg" alt="Участие в фестивале Абалак-Рок Фест" style="width:100%; height:100%; object-fit:cover; border-radius:0.7rem;">
+                        </div>
+                        <span>Участие в фестивале Абалак-Рок Фест</span>
+                    </div>
+                </div>
+                <div class="carousel-btn btn-left" onclick="scrollCarousel('citizenCarousel', -1)"><i class="fas fa-chevron-left"></i></div>
+                <div class="carousel-btn btn-right" onclick="scrollCarousel('citizenCarousel', 1)"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="section" id="contacts">
+            <div class="contacts">
+                <h2 style="border-left-color: var(--accent); margin-bottom: 1rem;">📱 Связь со мной</h2>
+                <div class="phone"><i class="fas fa-phone-alt"></i> +7 (982) 641-38-42</div>
+                <div class="social-links">
+                    <a href="https://vk.com/undervalued1"><i class="fab fa-vk"></i></a>
+                    <a href="https://github.com/undervalued1" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="petr1ny06@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i> Екатеринбург, готов к сотрудничеству и стажировкам</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Ялымов Пётр | ГАПОУ СО «ЕКТС»</p>
+    </footer>
+
+    <!-- Модальное окно для фото -->
+    <div id="photoModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img id="modalImg" src="" alt="Увеличенное фото">
+    </div>
+
+    <script>
+        // theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const iconTheme = themeToggle.querySelector('i');
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                iconTheme.className = 'fas fa-sun';
+            } else {
+                document.body.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                iconTheme.className = 'fas fa-moon';
+            }
+        }
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else if (savedTheme === 'light') setTheme('light');
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+        else setTheme('light');
+        
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.contains('dark');
+            setTheme(isDark ? 'light' : 'dark');
+        });
+
+        // collapse logic
+        const header = document.getElementById('collapseHeader');
+        const content = document.getElementById('collapseContent');
+        const icon = document.getElementById('collapseIcon');
+        let isOpen = false;
+        content.classList.remove('open');
+        icon.classList.add('fa-chevron-down');
+        header.addEventListener('click', () => {
+            if (isOpen) {
+                content.classList.remove('open');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                content.classList.add('open');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+            isOpen = !isOpen;
+        });
+
+        // Функции для скролла каруселей (универсальная)
+        window.scrollCarousel = function(carouselId, direction) {
+            const carousel = document.getElementById(carouselId);
+            if(carousel) {
+                const scrollAmount = 280;
+                carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+            }
+        };
+
+        // Модальное окно
+        const modal = document.getElementById('photoModal');
+        const modalImg = document.getElementById('modalImg');
+        const closeModal = document.querySelector('.modal-close');
+        function openModal(imgSrc) {
+            modal.style.display = 'flex';
+            modalImg.src = imgSrc;
+        }
+        closeModal.onclick = () => { modal.style.display = 'none'; };
+        modal.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; };
+        
+        function attachCarouselClick(carouselId) {
+            const carousel = document.getElementById(carouselId);
+            if(!carousel) return;
+            const items = carousel.querySelectorAll('.carousel-item');
+            items.forEach(item => {
+                if(item.getAttribute('data-img-src')) {
+                    item.style.cursor = 'pointer';
+                    item.addEventListener('click', (e) => {
+                        const imgSrc = item.getAttribute('data-img-src');
+                        if(imgSrc) openModal(imgSrc);
+                    });
+                }
+            });
+        }
+        attachCarouselClick('achievementsCarousel');
+        attachCarouselClick('citizenCarousel');
+    </script>
+</body>
+</html>
